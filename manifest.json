@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Dark Souls Gmail",
+  "version": "1.1",
+  "description": "Shows a Dark Souls victory screen when sending email.",
+  "web_accessible_resources": [
+    {
+      "resources": ["victory.mp3"],
+      "matches": ["https://mail.google.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"]
+    }
+  ]
+}

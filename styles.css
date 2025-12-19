@@ -1,0 +1,86 @@
+/* 1. The full screen dimmer */
+#souls-overlay {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4) !important; /* Dims the whole screen */
+    z-index: 2147483647 !important;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s ease; /* Smooth fade for the whole overlay */
+}
+
+#souls-text-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. The Black Band */
+#souls-banner {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%; /* Always full width */
+    height: 200px; 
+    transform: translateY(-50%); /* Centered vertically only */
+    
+    /* The gradient (black in middle, transparent edges) */
+    background: linear-gradient(
+        to bottom, 
+        rgba(0,0,0,0) 0%, 
+        rgba(0,0,0,0.75) 20%, 
+        rgba(0,0,0,0.75) 80%, 
+        rgba(0,0,0,0) 100%
+    ) !important;
+    
+    opacity: 0; /* Starts invisible */
+    z-index: 1;
+}
+
+/* 3. The Text */
+#souls-text {
+    font-family: 'Garamond', 'Times New Roman', serif;
+    font-size: 5rem;
+    font-weight: bold;
+    color: #e8dcb5; 
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    text-shadow: 0 0 15px rgba(219, 172, 59, 0.6);
+    opacity: 0;
+    transform: scale(1.1);
+    z-index: 2;
+    margin: 0;
+}
+
+/* Animations */
+/* Changed from "Expand" to "Fade" */
+.souls-animate-banner {
+    animation: bannerFade 3.5s ease-out forwards;
+}
+
+.souls-animate-text {
+    animation: textFadeIn 3.5s ease-out forwards;
+}
+
+/* New Animation: Simply fades the black bar in and out */
+@keyframes bannerFade {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes textFadeIn {
+    0% { opacity: 0; transform: scale(1.15); filter: blur(5px); }
+    15% { opacity: 1; filter: blur(0px); }
+    80% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.95); }
+}
